@@ -1,0 +1,395 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+    var products = ViewBag.FeaturedProducts as List<Product> ?? new List<Product>();
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+    string[] catIcons = { "bi-droplet", "bi-gem", "bi-stars", "bi-flower1", "bi-heart", "bi-patch-check" };
+}
+
+<section class="luxe-hero mb-0">
+    <div class="luxe-hero-banner">
+        <img class="luxe-hero-banner__img"
+             src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1600&q=80"
+             width="1600"
+             height="900"
+             loading="eager"
+             decoding="async"
+             alt="Không gian nước hoa LUXE SCENT" />
+        <div class="luxe-hero-banner__scrim" aria-hidden="true"></div>
+        <div class="container luxe-hero-banner__container">
+            <div class="luxe-hero-banner__copy col-lg-7 px-0">
+                <span class="luxe-hero__badge luxe-hero__badge--on-dark"><i class="bi bi-stars"></i> LUXE SCENT · Niche · Designer · Chính hãng</span>
+                <h1 class="luxe-hero-banner__title">Mùi hương là chữ ký của bạn</h1>
+                <p class="luxe-hero-banner__tagline" id="luxeHeroTagline" aria-live="polite">
+                    <span class="luxe-hero-banner__tagline-label">Khám phá</span>
+                    <span class="luxe-hero-banner__tagline-dot" aria-hidden="true">·</span>
+                    <span class="luxe-hero-banner__tagline-rotator">
+                        <span class="luxe-hero-banner__tagline-word-wrap">
+                            <span class="luxe-hero-banner__tagline-word" data-luxe-rotator>Nước hoa</span>
+                        </span>
+                    </span>
+                </p>
+                <p class="luxe-hero-banner__lead">Chọn lọc từ các nhà nước hoa uy tín — từ tầng hương citrus sảng khoái đến gỗ ấm và xạ hương quyến rũ. Giao hàng cẩn thận, tư vấn note phù hợp phong cách.</p>
+                <div class="d-flex flex-wrap gap-2 pt-3">
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-luxe-cta btn-lg px-4 shadow-sm">
+                        <i class="bi bi-shop me-2"></i>Khám phá bộ sưu tập
+                    </a>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-outline-luxe btn-lg px-4 bg-transparent text-white border-2 border-white">
+                        <i class="bi bi-info-circle me-2"></i>Về LUXE SCENT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="luxe-marquee" role="presentation">
+        <div class="luxe-marquee__track">
+            <span class="luxe-marquee__segment">LUXE SCENT — Giao toàn quốc — Chính hãng có bill — Đóng gói chống sốc — Tư vấn tầng hương — Đổi trả trong 7 ngày — Hotline 8h–21h</span>
+            <span class="luxe-marquee__segment" aria-hidden="true">LUXE SCENT — Giao toàn quốc — Chính hãng có bill — Đóng gói chống sốc — Tư vấn tầng hương — Đổi trả trong 7 ngày — Hotline 8h–21h</span>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-5 bg-white border-bottom" style="border-color: var(--border) !important;">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="luxe-usp-card reveal">
+                    <div class="luxe-usp-card__icon"><i class="bi bi-truck"></i></div>
+                    <h3>Giao hàng bảo quản</h3>
+                    <p class="mb-0">Đóng gói chống sốc, tránh nhiệt độ cao — theo dõi đơn trực tuyến.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="luxe-usp-card reveal reveal--delay-1">
+                    <div class="luxe-usp-card__icon"><i class="bi bi-shield-check"></i></div>
+                    <h3>Chính hãng</h3>
+                    <p class="mb-0">Tem nhập khẩu / nhà phân phối — hóa đơn minh bạch khi cần.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="luxe-usp-card reveal reveal--delay-2">
+                    <div class="luxe-usp-card__icon"><i class="bi bi-arrow-repeat"></i></div>
+                    <h3>Đổi trả linh hoạt</h3>
+                    <p class="mb-0">Hỗ trợ trong 7 ngày nếu lỗi từ nhà sản xuất hoặc vận chuyển.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (categories.Any())
+{
+    <section class="luxe-section py-5">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="luxe-eyebrow">Danh mục</span>
+                    <h2 class="luxe-section-title mb-0">Chọn theo dòng hương &amp; phong cách</h2>
+                </div>
+                <a asp-controller="Product" asp-action="Index" class="btn btn-outline-luxe btn-sm">Xem tất cả <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+            <div class="row g-3 g-md-4 reveal-stagger">
+                @for (int i = 0; i < categories.Count && i < 6; i++)
+                {
+                    var cat = categories[i];
+                    <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+                        <a class="category-card--home d-flex flex-column align-items-center justify-content-center h-100 reveal text-decoration-none" asp-controller="Product" asp-action="Index" asp-route-categoryId="@cat.CategoryID">
+                            <span class="category-card--home__icon-wrap">
+                                <i class="bi @catIcons[i % catIcons.Length]" aria-hidden="true"></i>
+                            </span>
+                            <h6 class="category-card--home__title mb-0">@cat.CategoryName</h6>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="luxe-section py-4 bg-white border-top border-bottom" style="border-color: var(--border) !important;">
+    <div class="container">
+        <div class="row g-3 reveal-stagger">
+            <div class="col-lg-6">
+                <div class="reveal h-100">
+                    <a asp-controller="Product" asp-action="Index" asp-route-search="gift" class="home-mid-banner home-mid-banner--run d-block text-decoration-none h-100">
+                        <div class="home-mid-banner__content">
+                            <span class="small text-uppercase opacity-90"><i class="bi bi-gift me-1"></i>Quà tặng</span>
+                            <h3 class="fw-bold mb-2 mt-1">Set quà &amp; miniature</h3>
+                            <p class="mb-3 small opacity-90">Gói quà sang trọng — phù hợp sinh nhật, kỷ niệm, tri ân.</p>
+                            <span class="btn btn-sm fw-semibold rounded-pill bg-white text-dark"><i class="bi bi-arrow-right me-1"></i>Xem set quà</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="reveal h-100">
+                    <a asp-controller="Account" asp-action="Register" class="home-mid-banner home-mid-banner--court d-block text-decoration-none h-100">
+                        <div class="home-mid-banner__content">
+                            <span class="small text-uppercase text-muted"><i class="bi bi-stars me-1"></i>Thành viên</span>
+                            <h3 class="fw-bold mb-2 mt-1">Ưu đãi người mới</h3>
+                            <p class="mb-3 small text-muted">Đăng ký nhận mã giảm cho đơn đầu và ưu đãi theo mùa.</p>
+                            <span class="btn btn-outline-luxe btn-sm fw-semibold rounded-pill">Đăng ký miễn phí <i class="bi bi-arrow-right ms-1"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <span class="luxe-eyebrow">Nổi bật</span>
+                <h2 class="luxe-section-title mb-1">Mùi hương được yêu thích</h2>
+                <p class="text-muted small mb-0">Gợi ý chai đang được săn đón — cập nhật theo xu hướng.</p>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-luxe btn-sm">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        @if (products.Any())
+        {
+            <div class="row g-3 reveal-stagger">
+                @foreach (var p in products)
+                {
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card reveal h-100">
+                            <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.ProductID">
+                                <div class="card-img-wrap position-relative">
+                                    <img src="@(string.IsNullOrWhiteSpace(p.Photo) ? "/anh/products/noproduct.svg" : "/anh/products/" + p.Photo)"
+                                         alt="@p.ProductName"
+                                         loading="lazy" />
+                                </div>
+                            </a>
+                            <div class="card-body">
+                                <a class="product-name" asp-controller="Product" asp-action="Detail" asp-route-id="@p.ProductID">@p.ProductName</a>
+                                <div class="product-price">
+                                    @p.Price.ToString("N0") đ@if (!string.IsNullOrWhiteSpace(p.Unit)){<span class="fs-6 fw-normal text-muted"> / @p.Unit</span>}
+                                </div>
+                                @if (p.IsSelling)
+                                {
+                                    <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                        <input type="hidden" name="productId" value="@p.ProductID" />
+                                        <button type="submit" class="btn btn-add-cart w-100">
+                                            <i class="bi bi-bag-plus me-1"></i>Thêm vào giỏ
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-outline-secondary w-100 rounded-pill" disabled>Tạm hết hàng</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 px-3 rounded-4 border border-dashed" style="border-color: var(--border) !important; background: var(--surface-elevated);">
+                <i class="bi bi-droplet fs-1 text-muted mb-2 d-block"></i>
+                <p class="text-muted mb-3 mb-md-0">Chưa có sản phẩm nổi bật. Khám phá cửa hàng hoặc quay lại sau.</p>
+                <a asp-controller="Product" asp-action="Index" class="btn btn-luxe-cta mt-3">Đến danh sách sản phẩm</a>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="luxe-section py-5 bg-white border-top border-bottom" style="border-color: var(--border) !important;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="luxe-eyebrow">Khách hàng</span>
+            <h2 class="luxe-section-title mb-2">Chia sẻ từ cộng đồng LUXE SCENT</h2>
+            <p class="text-muted mx-auto mb-0" style="max-width: 520px;">Cảm ơn bạn đã tin tưởng — mỗi review giúp chúng tôi hoàn thiện trải nghiệm mùi hương.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <article class="luxe-quote reveal">
+                    <div class="luxe-quote__stars" aria-hidden="true">★★★★★</div>
+                    <p class="mb-0">“Chai niche order về đóng gói kỹ, không trầy hộp. Mùi đúng mô tả — sẽ quay lại mua thêm.”</p>
+                    <footer class="mt-3 pt-3 border-top small"><strong>Chị Lan</strong><span class="text-muted d-block">TP. Hồ Chí Minh</span></footer>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="luxe-quote reveal reveal--delay-1">
+                    <div class="luxe-quote__stars" aria-hidden="true">★★★★★</div>
+                    <p class="mb-0">“Tư vấn note rất có tâm — mình thích gỗ và hổ phách, được gợi ý đúng gu.”</p>
+                    <footer class="mt-3 pt-3 border-top small"><strong>Anh Minh</strong><span class="text-muted d-block">Đà Nẵng</span></footer>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="luxe-quote reveal reveal--delay-2">
+                    <div class="luxe-quote__stars" aria-hidden="true">★★★★☆</div>
+                    <p class="mb-0">“Giao nhanh, bill rõ ràng. Mong shop thêm nhiều mã limited.”</p>
+                    <footer class="mt-3 pt-3 border-top small"><strong>Chị Hương</strong><span class="text-muted d-block">Hà Nội</span></footer>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <span class="luxe-eyebrow">Kiến thức</span>
+                <h2 class="luxe-section-title mb-0">Mẹo giữ mùi &amp; chọn nước hoa</h2>
+            </div>
+            <a asp-controller="Product" asp-action="Index" asp-route-search="niche" class="btn btn-outline-luxe btn-sm">Khám phá niche</a>
+        </div>
+        <div class="row g-3 g-md-4">
+            <div class="col-md-4">
+                <div class="luxe-look-tile luxe-look-tile--a reveal">
+                    <span class="luxe-look-tile__tag"><i class="bi bi-thermometer-half me-1"></i>Bảo quản</span>
+                    <p class="luxe-look-tile__text mb-0">Tránh ánh nắng trực tiếp và nơi ẩm — giữ chai đứng thẳng, nắp kín sau khi dùng.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="luxe-look-tile luxe-look-tile--b reveal reveal--delay-1">
+                    <span class="luxe-look-tile__tag"><i class="bi bi-layers me-1"></i>Tầng hương</span>
+                    <p class="luxe-look-tile__text mb-0">Đầu — giữa — cuối: thử trên da ít nhất 15 phút để cảm nhận dry-down thật sự.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="luxe-look-tile luxe-look-tile--c reveal reveal--delay-2">
+                    <span class="luxe-look-tile__tag"><i class="bi bi-brightness-high me-1"></i>Độ lưu hương</span>
+                    <p class="luxe-look-tile__text mb-0">EDP thường lưu lâu hơn EDT — phụ thuộc da và thời tiết; xịt vào điểm mạch đập.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-4 bg-white border-top border-bottom" style="border-color: var(--border) !important;">
+    <div class="container">
+        <h2 class="h6 text-uppercase text-muted letter-spacing fw-bold mb-3">Tìm nhanh</h2>
+        <div class="luxe-chip-rail reveal-stagger justify-content-lg-start">
+            <a asp-controller="Product" asp-action="Index" asp-route-search="nam" class="luxe-chip reveal"><i class="bi bi-search"></i> Nam</a>
+            <a asp-controller="Product" asp-action="Index" asp-route-search="nữ" class="luxe-chip reveal"><i class="bi bi-search"></i> Nữ</a>
+            <a asp-controller="Product" asp-action="Index" asp-route-search="unisex" class="luxe-chip reveal"><i class="bi bi-search"></i> Unisex</a>
+            <a asp-controller="Product" asp-action="Index" asp-route-search="citrus" class="luxe-chip reveal"><i class="bi bi-search"></i> Citrus</a>
+            <a asp-controller="Product" asp-action="Index" asp-route-search="gỗ" class="luxe-chip reveal"><i class="bi bi-search"></i> Gỗ</a>
+            <a asp-controller="Product" asp-action="Index" asp-route-search="hoa" class="luxe-chip reveal"><i class="bi bi-search"></i> Hoa</a>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-5" style="background: linear-gradient(180deg, #f0ebe3 0%, #fff 100%);">
+    <div class="container">
+        <h2 class="luxe-section-title">Vì sao chọn LUXE SCENT</h2>
+        <p class="text-muted mb-4" style="max-width: 560px;">Chúng tôi ưu tiên nguồn gốc rõ ràng và trải nghiệm mua sắm an tâm — từ chai đầu tiên đến bộ sưu tập của riêng bạn.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="luxe-mini reveal">
+                    <div class="luxe-mini__icon"><i class="bi bi-chat-dots"></i></div>
+                    <h3 class="h6 fw-bold">Tư vấn 1:1</h3>
+                    <p class="small text-muted mb-0">Gợi ý theo phong cách, dịp sử dụng và ngân sách.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="luxe-mini reveal reveal--delay-1">
+                    <div class="luxe-mini__icon"><i class="bi bi-box-seam"></i></div>
+                    <h3 class="h6 fw-bold">Đóng gói chuẩn</h3>
+                    <p class="small text-muted mb-0">Chống sốc, hạn chế nhiệt — bảo vệ chai &amp; hộp.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="luxe-mini reveal reveal--delay-2">
+                    <div class="luxe-mini__icon"><i class="bi bi-patch-check"></i></div>
+                    <h3 class="h6 fw-bold">Minh bạch</h3>
+                    <p class="small text-muted mb-0">Thông tin batch, nguồn nhập khi cần xác minh.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="luxe-mini reveal reveal--delay-3">
+                    <div class="luxe-mini__icon"><i class="bi bi-headset"></i></div>
+                    <h3 class="h6 fw-bold">Hỗ trợ 8h–21h</h3>
+                    <p class="small text-muted mb-0">Đặt hàng và tra cứu đơn qua web hoặc hotline.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-5">
+    <div class="container">
+        <div class="px-0 px-md-1">
+            <h2 class="luxe-section-title">Quy trình đặt hàng</h2>
+            <p class="text-muted mb-4">Từ chọn mùi đến nhận chai — rõ ràng từng bước.</p>
+            <div class="home-steps home-steps--four" role="list">
+                <div class="home-step reveal" role="listitem">
+                    <span class="home-step__num" aria-hidden="true">1</span>
+                    <div>
+                        <h4>Chọn &amp; thêm giỏ</h4>
+                        <p>Lọc theo danh mục hoặc từ khóa — thêm vào giỏ.</p>
+                    </div>
+                </div>
+                <div class="home-step reveal reveal--delay-1" role="listitem">
+                    <span class="home-step__num" aria-hidden="true">2</span>
+                    <div>
+                        <h4>Xác nhận đơn</h4>
+                        <p>Nhập địa chỉ, chọn thanh toán — kiểm tra số lượng.</p>
+                    </div>
+                </div>
+                <div class="home-step reveal reveal--delay-2" role="listitem">
+                    <span class="home-step__num" aria-hidden="true">3</span>
+                    <div>
+                        <h4>Soạn &amp; giao</h4>
+                        <p>Đóng gói cẩn thận — theo dõi vận đơn.</p>
+                    </div>
+                </div>
+                <div class="home-step reveal reveal--delay-3" role="listitem">
+                    <span class="home-step__num" aria-hidden="true">4</span>
+                    <div>
+                        <h4>Nhận hàng</h4>
+                        <p>Trải nghiệm mùi — cần đổi trả hoặc tư vấn thêm, cứ liên hệ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section py-5 bg-white border-top" style="border-color: var(--border) !important;">
+    <div class="container">
+        <h2 class="luxe-section-title">Câu hỏi thường gặp</h2>
+        <div class="accordion accordion-flush luxe-faq border rounded-4 overflow-hidden mt-3" id="faqHome">
+            <div class="accordion-item border-0 border-bottom">
+                <h3 class="accordion-header">
+                    <button class="accordion-button bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#faqLuxe1" aria-expanded="true">Nước hoa full box và tester khác nhau thế nào?</button>
+                </h3>
+                <div id="faqLuxe1" class="accordion-collapse collapse show" data-bs-parent="#faqHome">
+                    <div class="accordion-body text-muted small">Full box đầy đủ hộp và phụ kiện theo hãng; tester thường là dùng thử, giá mềm hơn — phù hợp trải nghiệm mùi trước khi đầu tư chai lớn.</div>
+                </div>
+            </div>
+            <div class="accordion-item border-0 border-bottom">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#faqLuxe2">Có đổi trả nếu mùi không hợp không?</button>
+                </h3>
+                <div id="faqLuxe2" class="accordion-collapse collapse" data-bs-parent="#faqHome">
+                    <div class="accordion-body text-muted small">Nước hoa đã mở nắp thường không hỗ trợ đổi vì lý do sức khỏe — trừ lỗi sản phẩm hoặc sai gửi. Vui lòng liên hệ trong 7 ngày kèm unboxing.</div>
+                </div>
+            </div>
+            <div class="accordion-item border-0">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#faqLuxe3">Làm sao biết nước hoa còn hạn?</button>
+                </h3>
+                <div id="faqLuxe3" class="accordion-collapse collapse" data-bs-parent="#faqHome">
+                    <div class="accordion-body text-muted small">Thông tin PAO / batch in trên đáy hoặc hộp — team LUXE SCENT có thể hỗ trợ tra cứu khi bạn cung cấp mã.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="luxe-section pb-5">
+    <div class="container">
+        <div class="luxe-bottom-cta text-center py-5 px-3 reveal rounded-4">
+            <h3 class="luxe-section-title mb-2">Sẵn sàng tìm mùi hương của riêng bạn?</h3>
+            <p class="mb-4 text-muted mx-auto" style="max-width: 520px;">Khám phá bộ sưu tập LUXE SCENT — chính hãng, giao tận nơi, đồng hành cùng bạn trên hành trình mùi hương.</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-luxe-cta btn-lg fw-semibold px-5">
+                <i class="bi bi-droplet me-2"></i>Vào cửa hàng
+            </a>
+        </div>
+    </div>
+</section>

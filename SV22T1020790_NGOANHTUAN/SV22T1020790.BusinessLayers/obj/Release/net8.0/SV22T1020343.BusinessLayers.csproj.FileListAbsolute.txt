@@ -1,0 +1,17 @@
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.BusinessLayers.deps.json
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.BusinessLayers.dll
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.BusinessLayers.pdb
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.DataLayers.dll
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.Models.dll
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.Models.pdb
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\bin\Release\net8.0\SV22T1020343.DataLayers.pdb
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.csproj.AssemblyReference.cache
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.AssemblyInfoInputs.cache
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.AssemblyInfo.cs
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.csproj.CoreCompileInputs.cache
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T102.59846FE2.Up2Date
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.dll
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\refint\SV22T1020343.BusinessLayers.dll
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\SV22T1020343.BusinessLayers.pdb
+c:\Users\PC\Downloads\SV22T1020343_TRANNGUYENHOANGQUAN\SV22T1020343.BusinessLayers\obj\Release\net8.0\ref\SV22T1020343.BusinessLayers.dll

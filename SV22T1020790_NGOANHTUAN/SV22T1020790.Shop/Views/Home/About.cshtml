@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Giới thiệu";
+}
+
+<div class="about-page">
+    <div class="about-band">
+        <div class="container py-5">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Giới thiệu</li>
+                </ol>
+            </nav>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7 reveal-left">
+                    <p class="about-band__eyebrow text-uppercase small fw-bold mb-2">Về LUXE SCENT</p>
+                    <h1 class="about-band__title display-6 fw-bold mb-3">LUXE SCENT — nơi mùi hương kể câu chuyện của bạn</h1>
+                    <p class="about-band__lead text-muted mb-0">Chúng tôi tuyển chọn nước hoa designer và niche — chính hãng, minh bạch nguồn gốc — để bạn an tâm sưu tầm và thể hiện phong cách qua từng tầng hương.</p>
+                </div>
+                <div class="col-lg-5 d-none d-lg-flex justify-content-lg-end reveal-scale reveal--delay-1">
+                    <div class="about-band__badge-icon" aria-hidden="true"><i class="bi bi-droplet"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-7">
+                <section class="mb-5 reveal">
+                    <h2 class="luxe-section-title h4 mb-3">Sứ mệnh</h2>
+                    <p class="text-muted mb-3"><strong class="text-dark">LUXE SCENT</strong> cam kết mang đến trải nghiệm mua nước hoa rõ ràng: thông tin sản phẩm đầy đủ, đóng gói bảo vệ chai &amp; hộp, hỗ trợ tư vấn note phù hợp phong cách và dịp sử dụng.</p>
+                    <p class="text-muted mb-0">Chúng tôi tin mỗi mùi hương là một lựa chọn cá nhân — không “mùi nào cho tất cả”, mà là mùi đúng cho bạn.</p>
+                </section>
+
+                <section class="mb-5 reveal reveal--delay-1">
+                    <h2 class="luxe-section-title h4 mb-3">Câu chuyện</h2>
+                    <p class="text-muted mb-0">LUXE SCENT bắt đầu từ niềm đam mê các nhà nước hoa độc lập và những chai designer kinh điển — nơi tầng hương mở ra như một bản nhạc. Hôm nay, chúng tôi tiếp tục chọn lọc từng sản phẩm để bạn dễ dàng tiếp cận mùi chất lượng, từ món quà nhỏ đến chai signature.</p>
+                </section>
+
+                <section class="reveal reveal--delay-2">
+                    <h2 class="luxe-section-title h4 mb-4">Hành trình phát triển</h2>
+                    <ul class="list-unstyled border-start border-3 ps-4" style="border-color: var(--primary) !important;">
+                        <li class="mb-4 reveal reveal--delay-1">
+                            <strong class="d-block text-dark">Khởi đầu</strong>
+                            <span class="text-muted small">Tập trung nhập chai chính hãng, xây dựng quy trình kiểm tra batch và bảo quản.</span>
+                        </li>
+                        <li class="mb-4 reveal reveal--delay-2">
+                            <strong class="d-block text-dark">Đối tác &amp; phân phối</strong>
+                            <span class="text-muted small">Làm việc với nhà phân phối uy tín — tem, bill và hóa đơn khi khách cần.</span>
+                        </li>
+                        <li class="mb-0 reveal reveal--delay-3">
+                            <strong class="d-block text-dark">Mở rộng trực tuyến</strong>
+                            <span class="text-muted small">Giao toàn quốc, đóng gói chống sốc — không ngừng mở rộng danh mục niche &amp; limited.</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="col-lg-5 reveal reveal--delay-1">
+                <div class="about-values card border-0 shadow-sm h-100 rounded-4">
+                    <div class="card-body p-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Giá trị cốt lõi</h3>
+                        <ul class="list-unstyled mb-0 about-values__list">
+                            <li class="d-flex gap-3 mb-3">
+                                <span class="about-values__dot"><i class="bi bi-award"></i></span>
+                                <span><strong class="d-block">Chọn lọc có chủ đích</strong><span class="text-muted small">Ưu tiên chai có nguồn rõ, phù hợp khí hậu &amp; sở thích.</span></span>
+                            </li>
+                            <li class="d-flex gap-3 mb-3">
+                                <span class="about-values__dot"><i class="bi bi-droplet"></i></span>
+                                <span><strong class="d-block">Trải nghiệm mùi</strong><span class="text-muted small">Tư vấn tầng hương — giúp bạn thử đúng “gu”.</span></span>
+                            </li>
+                            <li class="d-flex gap-3 mb-3">
+                                <span class="about-values__dot"><i class="bi bi-shield-check"></i></span>
+                                <span><strong class="d-block">Uy tín</strong><span class="text-muted small">Minh bạch đổi trả theo chính sách công bố.</span></span>
+                            </li>
+                            <li class="d-flex gap-3">
+                                <span class="about-values__dot"><i class="bi bi-chat-dots"></i></span>
+                                <span><strong class="d-block">Phục vụ</strong><span class="text-muted small">Hỗ trợ nhanh trong giờ mở cửa.</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

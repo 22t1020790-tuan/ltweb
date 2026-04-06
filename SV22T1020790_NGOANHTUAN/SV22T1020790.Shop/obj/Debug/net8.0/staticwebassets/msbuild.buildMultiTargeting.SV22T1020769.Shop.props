@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\SV22T1020769.Shop.props" />
+</Project>

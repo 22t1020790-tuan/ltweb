@@ -1,0 +1,15 @@
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\bin\Release\net8.0\SV22T1020764.DataLayers.deps.json
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\bin\Release\net8.0\SV22T1020764.DataLayers.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\bin\Release\net8.0\SV22T1020764.DataLayers.pdb
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\bin\Release\net8.0\SV22T1020764.Models.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\bin\Release\net8.0\SV22T1020764.Models.pdb
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.csproj.AssemblyReference.cache
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.AssemblyInfoInputs.cache
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.AssemblyInfo.cs
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.csproj.CoreCompileInputs.cache
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T102.1379ACEB.Up2Date
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\refint\SV22T1020764.DataLayers.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\SV22T1020764.DataLayers.pdb
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.DataLayers\obj\Release\net8.0\ref\SV22T1020764.DataLayers.dll

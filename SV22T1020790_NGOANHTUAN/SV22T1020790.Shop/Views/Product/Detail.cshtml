@@ -1,0 +1,153 @@
+@model Product
+@{
+    ViewData["Title"] = Model.ProductName;
+    var photos = ViewBag.Photos as List<ProductPhoto> ?? new List<ProductPhoto>();
+    var attrs = ViewBag.Attributes as List<ProductAttribute> ?? new List<ProductAttribute>();
+    var related = ViewBag.RelatedProducts as List<Product> ?? new List<Product>();
+    var mainImg = string.IsNullOrEmpty(Model.Photo) ? "/anh/products/noproduct.svg" : "/anh/products/" + Model.Photo;
+}
+
+<div class="container py-4 product-detail-page">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Index">Cửa hàng</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="detail-page-card mb-4 reveal product-detail-main border-0 shadow-sm rounded-4">
+        <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-6 col-xl-7 order-2 order-lg-1">
+                <div class="product-detail-sticky">
+                    <span class="badge rounded-pill mb-2" style="background: rgba(139,0,0,.12); color: var(--primary-dark); border: 1px solid rgba(212,175,55,.4);">Thú cưng</span>
+                    <h1 class="fw-bold fs-3 mb-3">@Model.ProductName</h1>
+
+                    <div class="detail-price detail-price--hero mb-3">@Model.Price.ToString("N0") đ</div>
+
+                    <table class="table table-sm mb-3" style="max-width:320px;">
+                        <tr><td class="text-muted">Đơn vị</td><td class="fw-bold">@Model.Unit</td></tr>
+                        <tr>
+                            <td class="text-muted">Trạng thái</td>
+                            <td>
+                                @if (Model.IsSelling)
+                                {
+                                    <span class="badge bg-success">Còn hàng</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Hết hàng</span>
+                                }
+                            </td>
+                        </tr>
+                    </table>
+
+                    @if (Model.IsSelling)
+                    {
+                        <form id="addToCartForm" asp-controller="Cart" asp-action="AddToCart" method="post" class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                            <input type="hidden" name="productId" value="@Model.ProductID" />
+                            <div class="quantity-control">
+                                <label class="form-label mb-0 me-2" for="qtyDetail">Số lượng</label>
+                                <input id="qtyDetail" type="number" name="quantity" value="1" min="1" class="form-control" style="width:88px;" />
+                            </div>
+                            <button type="submit" class="btn btn-luxe-cta btn-lg rounded-pill px-4">
+                                <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
+                            </button>
+                        </form>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ProductDescription))
+                    {
+                        <div class="detail-page-card mt-3 p-3 rounded-4" style="background: var(--surface-elevated); border: 1px solid var(--border);">
+                            <h2 class="h6 fw-bold mb-2"><i class="bi bi-info-circle me-2" style="color: var(--hue-gold);"></i>Mô tả sản phẩm</h2>
+                            <p class="text-muted mb-0">@Model.ProductDescription</p>
+                        </div>
+                    }
+
+                    <div class="detail-page-card mt-3 p-4 rounded-4 border" style="border-color: rgba(212,175,55,.45) !important; background: linear-gradient(135deg, #fffef9 0%, #fff 100%);">
+                        <h2 class="h6 fw-bold mb-2"><i class="bi bi-droplet me-2" style="color: var(--primary);"></i>Gợi ý sử dụng</h2>
+                        <p class="small text-muted mb-0">Chọn đúng size và loại theo loài, độ tuổi — nếu cần tư vấn thêm, ghi chú khi đặt hàng hoặc liên hệ LUXE SCENT để được hỗ trợ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-xl-5 order-1 order-lg-2">
+                <div class="product-detail-gallery text-center mb-3 rounded-4 p-3 product-detail-gallery--wide" style="background: linear-gradient(180deg,#fdf8f3,#fff); border: 1px solid var(--border);">
+                    <img id="mainImage" src="@mainImg" class="img-fluid detail-main-image" style="max-height:480px;object-fit:contain;" alt="@Model.ProductName" />
+                </div>
+                @if (photos.Any())
+                {
+                    <div class="d-flex gap-2 justify-content-center detail-gallery flex-wrap" role="tablist" aria-label="Ảnh sản phẩm">
+                        <img src="@mainImg" class="img-thumbnail" width="60" height="60" style="object-fit:contain;cursor:pointer;" alt=""
+                             onclick="document.getElementById('mainImage').src=this.src" />
+                        @foreach (var photo in photos.Where(p => !p.IsHidden))
+                        {
+                            var photoSrc = string.IsNullOrEmpty(photo.Photo) ? "/anh/products/noproduct.svg" : "/anh/products/" + photo.Photo;
+                            <img src="@photoSrc" class="img-thumbnail" width="60" height="60" style="object-fit:contain;cursor:pointer;" alt=""
+                                 onclick="document.getElementById('mainImage').src=this.src" />
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (attrs.Any())
+    {
+        <div class="detail-page-card mb-4 reveal">
+            <h2 class="h5 fw-bold mb-3"><i class="bi bi-list-check me-2"></i>Thông số &amp; đặc điểm</h2>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    @foreach (var a in attrs.OrderBy(x => x.DisplayOrder))
+                    {
+                        <tr>
+                            <td class="fw-bold" style="width:220px;">@a.AttributeName</td>
+                            <td>@a.AttributeValue</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    }
+
+    @if (related.Any())
+    {
+        <div class="mb-4">
+            <h2 class="section-title h5 fw-bold mb-3">Sản phẩm liên quan</h2>
+            <div class="row g-3 reveal-stagger">
+                @foreach (var p in related)
+                {
+                    <div class="col-6 col-md-3">
+                        <div class="product-card reveal h-100">
+                            <a asp-action="Detail" asp-route-id="@p.ProductID">
+                                <div class="card-img-wrap">
+                                    <img src="@(string.IsNullOrEmpty(p.Photo) ? "/anh/products/noproduct.svg" : "/anh/products/" + p.Photo)"
+                                         alt="@p.ProductName" loading="lazy" />
+                                </div>
+                            </a>
+                            <div class="card-body">
+                                <a class="product-name" asp-action="Detail" asp-route-id="@p.ProductID">@p.ProductName</a>
+                                <div class="product-price">@p.Price.ToString("N0") đ</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (Model.IsSelling)
+    {
+        <div class="product-detail-mobile-cta d-lg-none">
+            <div class="container-fluid px-3 d-flex align-items-center justify-content-between gap-2">
+                <div class="text-truncate">
+                    <div class="small text-muted text-truncate">@Model.ProductName</div>
+                    <strong class="text-price">@Model.Price.ToString("N0") đ</strong>
+                </div>
+                <button type="button" class="btn btn-luxe-cta rounded-pill px-4" onclick="document.getElementById('addToCartForm').requestSubmit()">
+                    <i class="bi bi-cart-plus me-1"></i>Thêm giỏ
+                </button>
+            </div>
+        </div>
+    }
+</div>

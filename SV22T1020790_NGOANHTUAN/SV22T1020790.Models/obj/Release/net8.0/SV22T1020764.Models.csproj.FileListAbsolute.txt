@@ -1,0 +1,11 @@
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\bin\Release\net8.0\SV22T1020764.Models.deps.json
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\bin\Release\net8.0\SV22T1020764.Models.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\bin\Release\net8.0\SV22T1020764.Models.pdb
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\SV22T1020764.Models.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\SV22T1020764.Models.AssemblyInfoInputs.cache
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\SV22T1020764.Models.AssemblyInfo.cs
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\SV22T1020764.Models.csproj.CoreCompileInputs.cache
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\SV22T1020764.Models.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\refint\SV22T1020764.Models.dll
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\SV22T1020764.Models.pdb
+c:\Users\PC\Downloads\SV22T1020764_LEVANTIEN\SV22T1020764.Models\obj\Release\net8.0\ref\SV22T1020764.Models.dll

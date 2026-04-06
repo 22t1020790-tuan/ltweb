@@ -1,0 +1,11 @@
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\bin\Debug\net8.0\SV22T1020769.Models.deps.json
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\bin\Debug\net8.0\SV22T1020769.Models.dll
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\bin\Debug\net8.0\SV22T1020769.Models.pdb
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\SV22T1020769.Models.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\SV22T1020769.Models.AssemblyInfoInputs.cache
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\SV22T1020769.Models.AssemblyInfo.cs
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\SV22T1020769.Models.csproj.CoreCompileInputs.cache
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\SV22T1020769.Models.dll
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\refint\SV22T1020769.Models.dll
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\SV22T1020769.Models.pdb
+c:\Users\PC\Downloads\SV 22T1020769_THANHTOAN\SV22T1020769.Models\obj\Debug\net8.0\ref\SV22T1020769.Models.dll

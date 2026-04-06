@@ -1,0 +1,67 @@
+@model Customer
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<section class="auth-page" aria-label="Đăng ký tài khoản">
+    <div class="container">
+        <div class="auth-card auth-card--wide auth-card--elevated">
+            <div class="auth-card__head text-center">
+                <div class="auth-card__icon"><i class="bi bi-person-plus" aria-hidden="true"></i></div>
+                <h2 class="auth-card__title mb-1">Đăng ký tài khoản</h2>
+                <p class="auth-card__sub text-muted small mb-0">Tạo tài khoản LUXE SCENT để đặt hàng nhanh chóng và nhận ưu đãi thành viên.</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 mt-3"><i class="bi bi-exclamation-circle me-2"></i>@ViewBag.Error</div>
+            }
+
+            <form method="post" asp-action="Register" class="mt-3">
+                <div class="mb-3">
+                    <label class="form-label" for="reg-customer-name">Tên khách hàng <span class="text-danger">*</span></label>
+                    <input id="reg-customer-name" type="text" name="CustomerName" class="form-control" value="@Model?.CustomerName" required />
+                    <span class="text-danger small">@Html.ValidationMessage("CustomerName")</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-contact-name">Tên giao dịch</label>
+                    <input id="reg-contact-name" type="text" name="ContactName" class="form-control" value="@Model?.ContactName" />
+                    <span class="text-danger small">@Html.ValidationMessage("ContactName")</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-email">Email <span class="text-danger">*</span></label>
+                    <input id="reg-email" type="email" name="Email" class="form-control" value="@Model?.Email" required />
+                    <span class="text-danger small">@Html.ValidationMessage("Email")</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-phone">Điện thoại</label>
+                    <input id="reg-phone" type="text" name="Phone" class="form-control" value="@Model?.Phone" />
+                    <span class="text-danger small">@Html.ValidationMessage("Phone")</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reg-address">Địa chỉ</label>
+                    <input id="reg-address" type="text" name="Address" class="form-control" value="@Model?.Address" />
+                    <span class="text-danger small">@Html.ValidationMessage("Address")</span>
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="reg-password">Mật khẩu <span class="text-danger">*</span></label>
+                        <input id="reg-password" type="password" name="Password" class="form-control" required />
+                        <span class="text-danger small">@Html.ValidationMessage("Password")</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="reg-confirm-password">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                        <input id="reg-confirm-password" type="password" name="confirmPassword" class="form-control" required />
+                        <span class="text-danger small">@Html.ValidationMessage("confirmPassword")</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-luxe-cta w-100 mt-2 py-2 rounded-pill border-0 fw-semibold">Đăng ký</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0 small">
+                <span class="text-muted">Đã có tài khoản?</span>
+                <a asp-action="Login" class="auth-card__link">Đăng nhập</a>
+            </p>
+        </div>
+    </div>
+</section>

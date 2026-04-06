@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 56" role="img" aria-labelledby="title">
+  <title id="title">LUXE SCENT</title>
+  <defs>
+    <linearGradient id="gl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#e8d5a3"/>
+    </linearGradient>
+  </defs>
+  <text x="2" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#fafafa" letter-spacing="0.06em">LUXE</text>
+  <text x="118" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="300" fill="url(#gl)" letter-spacing="0.18em">SCENT</text>
+  <path d="M2 44h320" stroke="#c9a227" stroke-width="1.2" fill="none" opacity=".7"/>
+  <circle cx="318" cy="22" r="3" fill="#c9a227"/>
+</svg>

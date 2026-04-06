@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Đặc sản Huế">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5c0000"/>
+      <stop offset="50%" stop-color="#8B0000"/>
+      <stop offset="100%" stop-color="#3a0000"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4e4a6"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <rect width="800" height="520" rx="24" fill="url(#bg)"/>
+  <ellipse cx="400" cy="420" rx="320" ry="80" fill="#000" opacity=".15" filter="url(#blur)"/>
+  <path d="M120 180 Q400 40 680 180 L680 400 Q400 480 120 400 Z" fill="url(#gold)" opacity=".25"/>
+  <circle cx="280" cy="220" r="90" fill="#D4AF37" opacity=".9"/>
+  <circle cx="520" cy="240" r="70" fill="#f4e4a6" opacity=".85"/>
+  <rect x="330" y="200" width="140" height="100" rx="12" fill="#8B0000" stroke="#D4AF37" stroke-width="4"/>
+  <text x="400" y="265" text-anchor="middle" fill="#f4e4a6" font-family="Georgia,serif" font-size="28" font-weight="700">Huế</text>
+  <text x="400" y="420" text-anchor="middle" fill="#f4e4a6" font-family="Segoe UI,sans-serif" font-size="18" opacity=".9">Mè xửng · Trà cung đình · Bánh lọc</text>
+</svg>
